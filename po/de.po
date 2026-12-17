@@ -116,7 +116,7 @@ msgstr "Wie viele Katzenbilder im Verlauf gespeichert werden"
 #: src/application.vala:69
 msgctxt "credits"
 msgid "translator-credits"
-msgstr "lzma79 <https://codeberg.org/lzma79>, 2026"
+msgstr "lzma79 https://codeberg.org/lzma79 2026"
 
 #: src/application.vala:72
 msgid ""
