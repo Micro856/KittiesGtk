@@ -94,6 +94,8 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
     private unowned Gtk.GestureClick mouse_back_clicks;
     [GtkChild]
     private unowned Gtk.GestureClick mouse_forward_clicks;
+    [GtkChild]
+    private unowned Gtk.GestureClick mouse_right_clicks;
 
     private int64 cat_id;
     private string cat_url;
@@ -243,9 +245,28 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
             go_next_action ();
         });
 
+        mouse_right_clicks.pressed.connect ((n, x, y) => {
+            Gdk.Rectangle position = {(int) x, (int) y, 1, 1};
+            var right_img_menu = new GLib.Menu ();
+            right_img_menu.append (C_("Menu item", "Save Image"), "win.save");
+            right_img_menu.append (C_("Menu item", "Copy Image"), "win.copy");
+            checked = backend.check_mark (actual_selection, cat_id, cat_url, bookmarks_array);
+            if (checked == false) {
+                right_img_menu.append (C_("Menu item", "Mark as Starred"), "win.mark_starred");
+            } else {
+                right_img_menu.append (C_("Menu item", "Unmark as Starred"), "win.mark_starred");
+            }
+            var mouse_right_menu = new Gtk.PopoverMenu.from_model (right_img_menu);
+            mouse_right_menu.set_has_arrow (false);
+            mouse_right_menu.set_parent (picture);
+            mouse_right_menu.set_pointing_to (position);
+            mouse_right_menu.popup ();
+        });
+
         names.append (_("Surprise"));
         navigation.add_controller (mouse_back_clicks);
         navigation.add_controller (mouse_forward_clicks);
+        picture.add_controller (mouse_right_clicks);
         get_cat_dconf ();
         set_popover_title ();
         if ( selection_id == 0 ) {
