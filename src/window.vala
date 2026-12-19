@@ -90,6 +90,10 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
     private unowned Adw.ActionRow miziany_fact;
     [GtkChild]
     private unowned Gtk.Image cat_fact_img;
+    [GtkChild]
+    private unowned Gtk.GestureClick mouse_back_clicks;
+    [GtkChild]
+    private unowned Gtk.GestureClick mouse_forward_clicks;
 
     private int64 cat_id;
     private string cat_url;
@@ -223,12 +227,20 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
             }
         });
 
+        mouse_back_clicks.pressed.connect (() => {
+            go_back_action ();
+        });
+
+        mouse_forward_clicks.pressed.connect (() => {
+            go_next_action ();
+        });
+
         names.append (_("Surprise"));
+        navigation.add_controller (mouse_back_clicks);
+        navigation.add_controller (mouse_forward_clicks);
+        picture.add_controller (mouse_right_clicks);
         get_cat_dconf ();
         set_popover_title ();
-        if ( selection_id == 0 ) {
-            image_render_random ();
-        }
 }
 
     private void set_popover_title () {
