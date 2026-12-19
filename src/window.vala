@@ -238,7 +238,6 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
         names.append (_("Surprise"));
         navigation.add_controller (mouse_back_clicks);
         navigation.add_controller (mouse_forward_clicks);
-        picture.add_controller (mouse_right_clicks);
         get_cat_dconf ();
         set_popover_title ();
 }
