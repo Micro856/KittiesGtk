@@ -273,12 +273,16 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
         mouse_right_clicks.pressed.connect ((n, x, y) => {
             Gdk.Rectangle position = {(int) x, (int) y, 1, 1};
             var right_img_menu = new GLib.Menu ();
+            // Context menu item. The context menu appears when user right clicks the image
             right_img_menu.append (C_("Menu item", "Save Image"), "win.save");
+            // Context menu item. The context menu appears when user right clicks the image
             right_img_menu.append (C_("Menu item", "Copy Image"), "win.copy");
             checked = backend.check_mark (actual_selection, cat_id, cat_url, bookmarks_array);
             if (checked == false) {
+                // Context menu item. The context menu appears when user right clicks the image
                 right_img_menu.append (C_("Menu item", "Mark as Starred"), "win.mark_starred");
             } else {
+                // Context menu item. The context menu appears when user right clicks the image
                 right_img_menu.append (C_("Menu item", "Unmark as Starred"), "win.mark_starred");
             }
             var mouse_right_menu = new Gtk.PopoverMenu.from_model (right_img_menu);

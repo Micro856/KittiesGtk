@@ -77,10 +77,12 @@ public class Kittiesgtk.Arrays {
                 new_box.append (suffix_go);
 
                 suffix_go.set_icon_name ("go-next-symbolic");
+                // Button that appears on the bookmark on Starred page
                 suffix_go.set_tooltip_text (C_("Button tooltip", "Show Image"));
                 suffix_go.set_css_classes ({"flat"});
 
                 suffix_rm.set_icon_name ("user-trash-symbolic");
+                // Button that appears on the bookmark on Starred page
                 suffix_rm.set_tooltip_text (C_("Button tooltip", "Remove from Starred"));
                 suffix_rm.set_css_classes ({"flat", "destructive-action"});
 
