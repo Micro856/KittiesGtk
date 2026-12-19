@@ -227,6 +227,14 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
             }
         });
 
+        navigation.popped.connect ((page) => {
+            string page_tag = page.get_tag();
+            if (page_tag == "stars") {
+                checked = backend.check_mark (actual_selection, cat_id, cat_url, bookmarks_array);
+                mark_appearance ();
+            }
+        });
+
         mouse_back_clicks.pressed.connect (() => {
             go_back_action ();
         });
@@ -240,6 +248,9 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
         navigation.add_controller (mouse_forward_clicks);
         get_cat_dconf ();
         set_popover_title ();
+        if ( selection_id == 0 ) {
+            image_render_random ();
+        }
 }
 
     private void set_popover_title () {
