@@ -126,6 +126,7 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
 
     private Kittiesgtk.Backend backend = new Kittiesgtk.Backend ();
     private Kittiesgtk.Arrays arrays = new Kittiesgtk.Arrays ();
+    private Kittiesgtk.GlycinRender renderer = new Kittiesgtk.GlycinRender ();
 
     private Cancellable cancellable;
 
@@ -206,6 +207,14 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
         data_issue.notify["revealed"].connect (() => {
             if ( data_issue.get_revealed () == true ) {
                 dice.set_sensitive (true);
+                var imgdata = picture.get_paintable ();
+                if (imgdata != null) {
+                    getting.set_enabled (true);
+                    clipboard.set_enabled (true);
+                } else {
+                    getting.set_enabled (false);
+                    clipboard.set_enabled (false);
+                }
             }
         });
 
@@ -216,6 +225,14 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
         data_404.notify["revealed"].connect (() => {
             if ( data_404.get_revealed () == true ) {
                 dice.set_sensitive (true);
+                var imgdata = picture.get_paintable ();
+                if (imgdata != null) {
+                    getting.set_enabled (true);
+                    clipboard.set_enabled (true);
+                } else {
+                    getting.set_enabled (false);
+                    clipboard.set_enabled (false);
+                }
             }
         });
 
@@ -226,6 +243,14 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
         image_issue.notify["revealed"].connect (() => {
             if ( image_issue.get_revealed () == true ) {
                 dice.set_sensitive (true);
+                var imgdata = picture.get_paintable ();
+                if (imgdata != null) {
+                    getting.set_enabled (true);
+                    clipboard.set_enabled (true);
+                } else {
+                    getting.set_enabled (false);
+                    clipboard.set_enabled (false);
+                }
             }
         });
 
@@ -358,7 +383,6 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
 
     private void image_render () {
         image_issue.set_revealed (false);
-        var renderer = new Kittiesgtk.GlycinRender ();
         to_display = renderer.render (image_data);
         if (to_display == null) {
             if (data_issue.get_revealed () == false) {
@@ -395,13 +419,21 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
 
     private async void saving () {
         var dialog = new Gtk.FileDialog ();
-        var cat_name = actual_selection;
+
+        var str = last_cats.get (last_cats.length - 1);
+        var history = arrays.regex (str);
+        var cat_name = history[1];
+        var id_str = history[2];
+        int64 id = int64.parse(id_str);
+        var url = history[3];
+        var img = last_cats_data.get (last_cats_data.length - 1);
+
         if (cat_name == "Rory") {
-            var initial_url = GLib.Path.get_basename (cat_url);
-            var final_url = @"$cat_name$cat_id - $initial_url";
+            var initial_url = GLib.Path.get_basename (url);
+            var final_url = @"$cat_name$id - $initial_url";
             dialog.set_initial_name (final_url);
         } else {
-            var final_url = GLib.Path.get_basename (cat_url);
+            var final_url = GLib.Path.get_basename (url);
             dialog.set_initial_name (final_url);
         }
         try {
@@ -415,7 +447,7 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
                     file_action.add_toast (file_saved);
                 }
                 var data_stream = new DataOutputStream (file_stream);
-                data_stream.write_bytes (image_data);
+                data_stream.write_bytes (img);
             } catch {
                 file_action.add_toast (file_error);
             }
@@ -427,7 +459,9 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
     private void copying () {
         var display = Gdk.Display.get_default ();
         var saver = display.get_clipboard ();
-        saver.set_texture(to_display);
+        var img = last_cats_data.get (last_cats_data.length - 1);
+        var img_texture =  renderer.render (img);
+        saver.set_texture(img_texture);
         file_action.add_toast (file_copied);
     }
 
