@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kittiesgtk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 12:26-0300\n"
+"POT-Creation-Date: 2026-12-19 14:31+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -127,24 +127,49 @@ msgid ""
 "along with this program.  If not, see https://www.gnu.org/licenses/."
 msgstr ""
 
-#: src/window.vala:226
+#: src/window.vala:276
+msgctxt "Menu item"
+msgid "Save Image"
+msgstr ""
+
+#: src/window.vala:277
+msgctxt "Menu item"
+msgid "Copy Image"
+msgstr ""
+
+#: src/window.vala:280
+msgctxt "Menu item"
+msgid "Mark as Starred"
+msgstr ""
+
+#: src/window.vala:282
+msgctxt "Menu item"
+msgid "Unmark as Starred"
+msgstr ""
+
+#: src/window.vala:291
 msgid "Surprise"
 msgstr ""
 
 #. Tooltip for a button, which when pressed will add image to "Starred"
-#: src/window.vala:513 src/window.blp:80
+#: src/window.vala:590 src/window.blp:80
 msgctxt "Button tooltip"
 msgid "Mark as Starred"
 msgstr ""
 
-#: src/window.vala:516
+#: src/window.vala:593
 msgctxt "Button tooltip"
 msgid "Unmark as Starred"
 msgstr ""
 
-#: src/arrays.vala:78
+#: src/arrays.vala:80
 msgctxt "Button tooltip"
 msgid "Show Image"
+msgstr ""
+
+#: src/arrays.vala:84
+msgctxt "Button tooltip"
+msgid "Remove from Starred"
 msgstr ""
 
 #. Title of the keyboard shortcut category
@@ -471,37 +496,37 @@ msgid "The cat on the app’s icon is named Miziany? He is my cat."
 msgstr ""
 
 #. Label for menu item
-#: src/window.blp:281
+#: src/window.blp:293
 msgctxt "Menu item"
 msgid "_Save Image"
 msgstr ""
 
 #. Label for menu item
-#: src/window.blp:286
+#: src/window.blp:298
 msgctxt "Menu item"
 msgid "_Copy Image"
 msgstr ""
 
 #. Label for menu item
-#: src/window.blp:293
+#: src/window.blp:305
 msgctxt "Menu item"
 msgid "S_tarred"
 msgstr ""
 
 #. Label for menu item
-#: src/window.blp:300
+#: src/window.blp:312
 msgctxt "Menu item"
 msgid "_Keyboard Shortcuts"
 msgstr ""
 
 #. Label for menu item
-#: src/window.blp:305
+#: src/window.blp:317
 msgctxt "Menu item"
 msgid "_Preferences"
 msgstr ""
 
 #. Label for menu item
-#: src/window.blp:310
+#: src/window.blp:322
 msgctxt "Menu item"
 msgid "_About Kitties"
 msgstr ""
