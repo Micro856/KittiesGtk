@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kittiesgtk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 14:31+0100\n"
+"POT-Creation-Date: 2026-12-19 14:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -127,47 +127,53 @@ msgid ""
 "along with this program.  If not, see https://www.gnu.org/licenses/."
 msgstr ""
 
-#: src/window.vala:276
+#. Context menu item. The context menu appears when user right clicks the image
+#: src/window.vala:277
 msgctxt "Menu item"
 msgid "Save Image"
 msgstr ""
 
-#: src/window.vala:277
+#. Context menu item. The context menu appears when user right clicks the image
+#: src/window.vala:279
 msgctxt "Menu item"
 msgid "Copy Image"
 msgstr ""
 
-#: src/window.vala:280
+#. Context menu item. The context menu appears when user right clicks the image
+#: src/window.vala:283
 msgctxt "Menu item"
 msgid "Mark as Starred"
 msgstr ""
 
-#: src/window.vala:282
+#. Context menu item. The context menu appears when user right clicks the image
+#: src/window.vala:286
 msgctxt "Menu item"
 msgid "Unmark as Starred"
 msgstr ""
 
-#: src/window.vala:291
+#: src/window.vala:295
 msgid "Surprise"
 msgstr ""
 
 #. Tooltip for a button, which when pressed will add image to "Starred"
-#: src/window.vala:590 src/window.blp:80
+#: src/window.vala:594 src/window.blp:80
 msgctxt "Button tooltip"
 msgid "Mark as Starred"
 msgstr ""
 
-#: src/window.vala:593
+#: src/window.vala:597
 msgctxt "Button tooltip"
 msgid "Unmark as Starred"
 msgstr ""
 
-#: src/arrays.vala:80
+#. Button that appears on the bookmark on Starred page
+#: src/arrays.vala:81
 msgctxt "Button tooltip"
 msgid "Show Image"
 msgstr ""
 
-#: src/arrays.vala:84
+#. Button that appears on the bookmark on Starred page
+#: src/arrays.vala:86
 msgctxt "Button tooltip"
 msgid "Remove from Starred"
 msgstr ""
