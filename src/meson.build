@@ -1,3 +1,5 @@
+system = host_machine.system()
+
 kittiesgtk_sources = [
   'main.vala',
   'application.vala',
@@ -5,9 +7,14 @@ kittiesgtk_sources = [
   'backend.vala',
   'gary_api.vala',
   'rory_api.vala',
-  'glycin-render.vala',
   'arrays.vala',
 ]
+
+if system == 'darwin'
+  kittiesgtk_sources += 'pixbuf-render.vala'
+else
+  kittiesgtk_sources += 'glycin-render.vala'
+endif
 
 kittiesgtk_deps = [
   config_dep,
@@ -16,9 +23,14 @@ kittiesgtk_deps = [
   dependency('libsoup-3.0'),
   dependency('json-glib-1.0'),
   dependency('gio-2.0'),
-  dependency('glycin-2'),
-  dependency('glycin-gtk4-2'),
 ]
+
+if system == 'darwin'
+  kittiesgtk_deps += dependency('gdk-pixbuf-2.0')
+else
+  kittiesgtk_deps += dependency('glycin-2')
+  kittiesgtk_deps += dependency('glycin-gtk4-2')
+endif
 
 blueprints = custom_target('blueprints',
   input: files(

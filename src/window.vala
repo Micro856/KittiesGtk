@@ -126,7 +126,7 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
 
     private Kittiesgtk.Backend backend = new Kittiesgtk.Backend ();
     private Kittiesgtk.Arrays arrays = new Kittiesgtk.Arrays ();
-    private Kittiesgtk.GlycinRender renderer = new Kittiesgtk.GlycinRender ();
+    private Kittiesgtk.Render renderer = new Kittiesgtk.Render ();
 
     private Cancellable cancellable;
 

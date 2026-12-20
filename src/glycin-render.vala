@@ -18,10 +18,13 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-public class Kittiesgtk.GlycinRender {
+public class Kittiesgtk.Render {
     public Gdk.Texture render (GLib.Bytes image_data) {
         var loader = new Gly.Loader.for_bytes (image_data);
         Gdk.Texture to_display;
+        if (Config.APP_ID == "io.github.Micro856.KittiesGtkDevel") {
+            stdout.printf ("Using Glycin\n");
+        }
         try {
             var img = loader.load ();
             var frame = img.next_frame ();
