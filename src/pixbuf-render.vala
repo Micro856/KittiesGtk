@@ -27,6 +27,7 @@ public class Kittiesgtk.Render {
         try {
             var image_stream = new GLib.MemoryInputStream.from_bytes (image_data);
             var pixbuf = new Gdk.Pixbuf.from_stream (image_stream);
+            image_stream.close();
             to_display = Gdk.Texture.for_pixbuf (pixbuf.apply_embedded_orientation ());
         } catch {
             to_display = null;
