@@ -8,8 +8,6 @@
 	<string>Kitties</string>
 	<key>CFBundleIconFile</key>
 	<string>Kitties.icns</string>
-	<key>CFBundleIconName</key>
-	<string>Kitties</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>

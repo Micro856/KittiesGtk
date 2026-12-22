@@ -80,10 +80,6 @@
   </data>
 
   <data dest="${bundle}/Contents/Resources">
-      ${project}/Assets.car
-  </data>
-
-  <data dest="${bundle}/Contents/Resources">
       ${project}/l10n
   </data>
 
