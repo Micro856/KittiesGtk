@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kittiesgtk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-23 12:26-0300\n"
-"PO-Revision-Date: 2026-11-23 12:49-0300\n"
+"PO-Revision-Date: 2026-11-23 20:08-0300\n"
 "Last-Translator: Pedro Lucas <pedrolucasdev644@gmail.com>\n"
 "Language-Team: Brazilian Portuguese\n"
 "Language: pt_BR\n"
@@ -29,7 +29,7 @@ msgstr "GTK;Gato;Gatos;Gatinhos;Felino;Felinos;Miau;Gary;Goober;Gully;Garfield;R
 
 #: data/io.github.Micro856.KittiesGtk.metainfo.xml.in.in:8
 msgid "View random images of felines"
-msgstr "Ver imagens aleatórias de felinos"
+msgstr "Veja imagens aleatórias de felinos"
 
 #: data/io.github.Micro856.KittiesGtk.metainfo.xml.in.in:10
 msgid "Kitties is an app that lets you display a random image of one of the available cats."
@@ -69,14 +69,14 @@ msgstr "Janela principal do app Gatinhos mostrando uma imagem do Rory"
 # do (singular) briga não fica bem acompanhado de Gatinhos (plural)
 #: data/io.github.Micro856.KittiesGtk.metainfo.xml.in.in:46
 msgid "Main Window of Kitties showing an image of Goober with “Cat & Image Picker” Menu open"
-msgstr "Janela principal do app Gatinhos mostrando uma imagem do Goober com o menu “Cat & Image Picker”"
+msgstr "Janela principal do app Gatinhos mostrando uma imagem do Goober com o menu “Selecionar por gato e imagem” aberto"
 
 # Coloquei do app Gatinhos em vez de do Gatinhos pois
 # do (singular) briga não fica bem acompanhado de Gatinhos (plural)
 #: data/io.github.Micro856.KittiesGtk.metainfo.xml.in.in:50
 msgid "Main Window of Kitties showing an image of Gary with “Cat & Image Picker” Menu and Cat Picker open"
 msgstr ""
-"Janela principal do app Gatinhos mostrando uma imagem do Gary com o menu “Selecionador por gato e imagem”"
+"Janela principal do app Gatinhos mostrando uma imagem do Gary com o menu “Selecionar por gato e imagem” aberto"
 
 #: data/io.github.Micro856.KittiesGtk.gschema.xml:6
 msgid "Currently selected cat"
@@ -142,7 +142,7 @@ msgstr ""
 
 #: src/window.vala:226
 msgid "Surprise"
-msgstr "Surprise"
+msgstr "Aleatório"
 
 #. Tooltip for a button, which when pressed will add image to "Starred"
 #: src/window.vala:513 src/window.blp:80
@@ -194,7 +194,7 @@ msgstr "Sair"
 #: src/shortcuts-dialog.blp:31
 msgctxt "Shortcut category"
 msgid "Image History"
-msgstr "História da imagem"
+msgstr "Histórico de imagens"
 
 #. Name of the keyboard shortcut
 #: src/shortcuts-dialog.blp:34
@@ -296,12 +296,12 @@ msgstr "Mudar para Rory"
 #: src/shortcuts-dialog.blp:112
 msgctxt "Shortcut"
 msgid "Switch to Surprise"
-msgstr "Mudar para Surprise"
+msgstr "Mudar para aleatório"
 
 #. A tooltip
 #: src/window.blp:21
 msgid "Cat & Image Picker"
-msgstr "Selecionador por gato e imagem"
+msgstr "Selecionar por gato e imagem"
 
 #. Title for selector of cats, this means the currently selected Cat is, kind of like "Cat:", but without ':'
 #: src/window.blp:26
@@ -476,12 +476,12 @@ msgstr "Você sabia?"
 #: src/window.blp:264
 msgctxt "Preference Subitle"
 msgid "The cat on the app’s icon is named Rudi? He was my cat."
-msgstr "O gato no ícone do app chamado Rudy era o meu gato."
+msgstr "O gato no ícone do app se chama Rudi e era o meu gato."
 
 #: src/window.blp:270
 msgctxt "Preference Subitle"
 msgid "The cat on the app’s icon is named Miziany? He is my cat."
-msgstr "O gato no ícone do app chamado Miziany é o meu gato."
+msgstr "O gato no ícone do app se chama Miziany e é o meu gato."
 
 #. Label for menu item
 #: src/window.blp:281
@@ -499,7 +499,7 @@ msgstr "_Copiar imagem"
 #: src/window.blp:293
 msgctxt "Menu item"
 msgid "S_tarred"
-msgstr "_Favoritas"
+msgstr "_Favoritos"
 
 #. Label for menu item
 #: src/window.blp:300
@@ -518,7 +518,7 @@ msgstr "_Preferências"
 #: src/window.blp:310
 msgctxt "Menu item"
 msgid "_About Kitties"
-msgstr "_Sobre o app Gatinhos"
+msgstr "Sobre o _app Gatinhos"
 
 #~ msgctxt "Button tooltip"
 #~ msgid "Copy Image"
