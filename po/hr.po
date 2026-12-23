@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kittiesgtk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 18:26+0100\n"
-"PO-Revision-Date: 2026-11-22 18:57+0100\n"
+"POT-Creation-Date: 2026-12-19 14:45+0100\n"
+"PO-Revision-Date: 2026-12-19 16:12+0100\n"
 "Last-Translator: weenie mount <weeniemount@gmail.com>\n"
 "Language-Team: Croatian\n"
 "Language: hr\n"
@@ -151,25 +151,56 @@ msgstr ""
 "You should have received a copy of the GNU General Public License\n"
 "along with this program.  If not, see https://www.gnu.org/licenses/."
 
-#: src/window.vala:219
+#. Context menu item. The context menu appears when user right clicks the image
+#: src/window.vala:277
+msgctxt "Menu item"
+msgid "Save Image"
+msgstr "Spremi Sliku"
+
+#. Context menu item. The context menu appears when user right clicks the image
+#: src/window.vala:279
+msgctxt "Menu item"
+msgid "Copy Image"
+msgstr "Kopiraj sliku"
+
+#. Context menu item. The context menu appears when user right clicks the image
+#: src/window.vala:283
+msgctxt "Menu item"
+msgid "Mark as Starred"
+msgstr "Označi sa zvjedicom"
+
+#. Context menu item. The context menu appears when user right clicks the image
+#: src/window.vala:286
+msgctxt "Menu item"
+msgid "Unmark as Starred"
+msgstr "Makni oznaku zvjezdice"
+
+#: src/window.vala:295
 msgid "Surprise"
 msgstr "Iznenađenje"
 
 #. Tooltip for a button, which when pressed will add image to "Starred"
-#: src/window.vala:506 src/window.blp:80
+#: src/window.vala:594 src/window.blp:80
 msgctxt "Button tooltip"
 msgid "Mark as Starred"
 msgstr "Označi sa zvjedicom"
 
-#: src/window.vala:509
+#: src/window.vala:597
 msgctxt "Button tooltip"
 msgid "Unmark as Starred"
 msgstr "Makni oznaku zvjezdice"
 
-#: src/arrays.vala:78
+#. Button that appears on the bookmark on Starred page
+#: src/arrays.vala:81
 msgctxt "Button tooltip"
 msgid "Show Image"
 msgstr "Pokaži sliku"
+
+#. Button that appears on the bookmark on Starred page
+#: src/arrays.vala:86
+msgctxt "Button tooltip"
+msgid "Remove from Starred"
+msgstr "Makni zvjezdicu"
 
 #. Title of the keyboard shortcut category
 #: src/shortcuts-dialog.blp:7
@@ -495,37 +526,37 @@ msgid "The cat on the app’s icon is named Miziany? He is my cat."
 msgstr "Mačka na ikonu aplikacije se zove Miziany? On je moja mačka."
 
 #. Label for menu item
-#: src/window.blp:281
+#: src/window.blp:293
 msgctxt "Menu item"
 msgid "_Save Image"
 msgstr "_Spremi Sliku"
 
 #. Label for menu item
-#: src/window.blp:286
+#: src/window.blp:298
 msgctxt "Menu item"
 msgid "_Copy Image"
 msgstr "_Kopiraj sliku"
 
 #. Label for menu item
-#: src/window.blp:293
+#: src/window.blp:305
 msgctxt "Menu item"
 msgid "S_tarred"
 msgstr "Z_vjezdano"
 
 #. Label for menu item
-#: src/window.blp:300
+#: src/window.blp:312
 msgctxt "Menu item"
 msgid "_Keyboard Shortcuts"
 msgstr "_Prečaci tipkovnice"
 
 #. Label for menu item
-#: src/window.blp:305
+#: src/window.blp:317
 msgctxt "Menu item"
 msgid "_Preferences"
 msgstr "_Preferencije"
 
 #. Label for menu item
-#: src/window.blp:310
+#: src/window.blp:322
 msgctxt "Menu item"
 msgid "_About Kitties"
 msgstr "_O Mačkice"

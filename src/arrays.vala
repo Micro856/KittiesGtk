@@ -67,16 +67,24 @@ public class Kittiesgtk.Arrays {
 
             array.foreach ((str) => {
                 var new_widget = new Adw.ActionRow ();
-                var new_box = new Gtk.Box (VERTICAL, 0);
-                var new_suffix = new Gtk.Button ();
+                var new_box = new Gtk.Box (HORIZONTAL, 0);
+                var suffix_go = new Gtk.Button ();
+                var suffix_rm = new Gtk.Button ();
 
                 new_box.set_valign (CENTER);
                 new_box.set_halign (CENTER);
-                new_box.append (new_suffix);
+                new_box.append (suffix_rm);
+                new_box.append (suffix_go);
 
-                new_suffix.set_icon_name ("go-next-symbolic");
-                new_suffix.set_tooltip_text (C_("Button tooltip", "Show Image"));
-                new_suffix.set_css_classes ({"flat"});
+                suffix_go.set_icon_name ("go-next-symbolic");
+                // Button that appears on the bookmark on Starred page
+                suffix_go.set_tooltip_text (C_("Button tooltip", "Show Image"));
+                suffix_go.set_css_classes ({"flat"});
+
+                suffix_rm.set_icon_name ("user-trash-symbolic");
+                // Button that appears on the bookmark on Starred page
+                suffix_rm.set_tooltip_text (C_("Button tooltip", "Remove from Starred"));
+                suffix_rm.set_css_classes ({"flat", "destructive-action"});
 
                 var history = regex (str);
                 var cat = history[0];
@@ -87,14 +95,27 @@ public class Kittiesgtk.Arrays {
                 new_widget.set_title (@"$cat • $id_str");
                 new_widget.set_subtitle (new_url);
                 new_widget.add_suffix (new_box);
-                new_widget.set_activatable_widget (new_suffix);
+                new_widget.set_activatable_widget (suffix_go);
                 bookmarks.add (new_widget);
 
-                new_suffix.clicked.connect (() => {
+                suffix_go.clicked.connect (() => {
                     win.show_cat (cat, id, new_url);
+                });
+
+                suffix_rm.clicked.connect (() => {
+                    bookmark_rm_list (@"$cat-$id-$new_url", array, new_widget, bookmarks, scrolled, empty_starred);
                 });
             });
         } else {
+            scrolled.set_child (empty_starred);
+        }
+    }
+
+    public void bookmark_rm_list (string to_remove, GenericArray<string> array, Adw.ActionRow row_entry, Adw.PreferencesGroup list, Gtk.ScrolledWindow scrolled, Adw.StatusPage empty_starred) {
+        remove_bookmark (to_remove, array);
+        list.remove (row_entry);
+        var len = array.length;
+        if (len == 0) {
             scrolled.set_child (empty_starred);
         }
     }

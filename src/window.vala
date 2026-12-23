@@ -90,6 +90,12 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
     private unowned Adw.ActionRow miziany_fact;
     [GtkChild]
     private unowned Gtk.Image cat_fact_img;
+    [GtkChild]
+    private unowned Gtk.GestureClick mouse_back_clicks;
+    [GtkChild]
+    private unowned Gtk.GestureClick mouse_forward_clicks;
+    [GtkChild]
+    private unowned Gtk.GestureClick mouse_right_clicks;
 
     private int64 cat_id;
     private string cat_url;
@@ -120,6 +126,7 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
 
     private Kittiesgtk.Backend backend = new Kittiesgtk.Backend ();
     private Kittiesgtk.Arrays arrays = new Kittiesgtk.Arrays ();
+    private Kittiesgtk.Render renderer = new Kittiesgtk.Render ();
 
     private Cancellable cancellable;
 
@@ -200,6 +207,14 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
         data_issue.notify["revealed"].connect (() => {
             if ( data_issue.get_revealed () == true ) {
                 dice.set_sensitive (true);
+                var imgdata = picture.get_paintable ();
+                if (imgdata != null) {
+                    getting.set_enabled (true);
+                    clipboard.set_enabled (true);
+                } else {
+                    getting.set_enabled (false);
+                    clipboard.set_enabled (false);
+                }
             }
         });
 
@@ -210,6 +225,14 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
         data_404.notify["revealed"].connect (() => {
             if ( data_404.get_revealed () == true ) {
                 dice.set_sensitive (true);
+                var imgdata = picture.get_paintable ();
+                if (imgdata != null) {
+                    getting.set_enabled (true);
+                    clipboard.set_enabled (true);
+                } else {
+                    getting.set_enabled (false);
+                    clipboard.set_enabled (false);
+                }
             }
         });
 
@@ -220,10 +243,59 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
         image_issue.notify["revealed"].connect (() => {
             if ( image_issue.get_revealed () == true ) {
                 dice.set_sensitive (true);
+                var imgdata = picture.get_paintable ();
+                if (imgdata != null) {
+                    getting.set_enabled (true);
+                    clipboard.set_enabled (true);
+                } else {
+                    getting.set_enabled (false);
+                    clipboard.set_enabled (false);
+                }
             }
         });
 
+        navigation.popped.connect ((page) => {
+            string page_tag = page.get_tag();
+            if (page_tag == "stars") {
+                checked = backend.check_mark (actual_selection, cat_id, cat_url, bookmarks_array);
+                mark_appearance ();
+            }
+        });
+
+        mouse_back_clicks.pressed.connect (() => {
+            go_back_action ();
+        });
+
+        mouse_forward_clicks.pressed.connect (() => {
+            go_next_action ();
+        });
+
+        mouse_right_clicks.pressed.connect ((n, x, y) => {
+            Gdk.Rectangle position = {(int) x, (int) y, 1, 1};
+            var right_img_menu = new GLib.Menu ();
+            // Context menu item. The context menu appears when user right clicks the image
+            right_img_menu.append (C_("Menu item", "Save Image"), "win.save");
+            // Context menu item. The context menu appears when user right clicks the image
+            right_img_menu.append (C_("Menu item", "Copy Image"), "win.copy");
+            checked = backend.check_mark (actual_selection, cat_id, cat_url, bookmarks_array);
+            if (checked == false) {
+                // Context menu item. The context menu appears when user right clicks the image
+                right_img_menu.append (C_("Menu item", "Mark as Starred"), "win.mark_starred");
+            } else {
+                // Context menu item. The context menu appears when user right clicks the image
+                right_img_menu.append (C_("Menu item", "Unmark as Starred"), "win.mark_starred");
+            }
+            var mouse_right_menu = new Gtk.PopoverMenu.from_model (right_img_menu);
+            mouse_right_menu.set_has_arrow (false);
+            mouse_right_menu.set_parent (picture);
+            mouse_right_menu.set_pointing_to (position);
+            mouse_right_menu.popup ();
+        });
+
         names.append (_("Surprise"));
+        navigation.add_controller (mouse_back_clicks);
+        navigation.add_controller (mouse_forward_clicks);
+        picture.add_controller (mouse_right_clicks);
         get_cat_dconf ();
         set_popover_title ();
         if ( selection_id == 0 ) {
@@ -315,7 +387,6 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
 
     private void image_render () {
         image_issue.set_revealed (false);
-        var renderer = new Kittiesgtk.GlycinRender ();
         to_display = renderer.render (image_data);
         if (to_display == null) {
             if (data_issue.get_revealed () == false) {
@@ -352,13 +423,21 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
 
     private async void saving () {
         var dialog = new Gtk.FileDialog ();
-        var cat_name = actual_selection;
+
+        var str = last_cats.get (last_cats.length - 1);
+        var history = arrays.regex (str);
+        var cat_name = history[1];
+        var id_str = history[2];
+        int64 id = int64.parse(id_str);
+        var url = history[3];
+        var img = last_cats_data.get (last_cats_data.length - 1);
+
         if (cat_name == "Rory") {
-            var initial_url = GLib.Path.get_basename (cat_url);
-            var final_url = @"$cat_name$cat_id - $initial_url";
+            var initial_url = GLib.Path.get_basename (url);
+            var final_url = @"$cat_name$id - $initial_url";
             dialog.set_initial_name (final_url);
         } else {
-            var final_url = GLib.Path.get_basename (cat_url);
+            var final_url = GLib.Path.get_basename (url);
             dialog.set_initial_name (final_url);
         }
         try {
@@ -372,7 +451,7 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
                     file_action.add_toast (file_saved);
                 }
                 var data_stream = new DataOutputStream (file_stream);
-                data_stream.write_bytes (image_data);
+                data_stream.write_bytes (img);
             } catch {
                 file_action.add_toast (file_error);
             }
@@ -384,7 +463,9 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
     private void copying () {
         var display = Gdk.Display.get_default ();
         var saver = display.get_clipboard ();
-        saver.set_texture(to_display);
+        var img = last_cats_data.get (last_cats_data.length - 1);
+        var img_texture =  renderer.render (img);
+        saver.set_texture(img_texture);
         file_action.add_toast (file_copied);
     }
 
