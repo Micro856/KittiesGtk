@@ -127,6 +127,7 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
     private Kittiesgtk.Backend backend = new Kittiesgtk.Backend ();
     private Kittiesgtk.Arrays arrays = new Kittiesgtk.Arrays ();
     private Kittiesgtk.Render renderer = new Kittiesgtk.Render ();
+    private GLib.Settings dconf = new Settings ("io.github.Micro856.KittiesGtk");
 
     private Cancellable cancellable;
 
@@ -291,6 +292,11 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
             mouse_right_menu.set_pointing_to (position);
             mouse_right_menu.popup ();
         });
+
+        get_window_dconf ();
+        dconf.bind ("window-width", this, "default-width", SettingsBindFlags.DEFAULT);
+        dconf.bind ("window-height", this, "default-height", SettingsBindFlags.DEFAULT);
+        dconf.bind ("window-is-maximized", this, "maximized", SettingsBindFlags.DEFAULT);
 
         names.append (_("Surprise"));
         navigation.add_controller (mouse_back_clicks);
@@ -470,7 +476,6 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
     }
 
     private void get_cat_dconf () {
-        var dconf = new Settings ("io.github.Micro856.KittiesGtk");
         var cat = dconf.get_string ("selected-cat");
         var history = dconf.get_int ("history");
 
@@ -499,9 +504,21 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
         history_spinner.set_value (max_last);
     }
 
-    private void set_cat_dconf () {
-        var dconf = new Settings ("io.github.Micro856.KittiesGtk");
+    private void get_window_dconf () {
+        var width = dconf.get_int ("window-width");
+        var height = dconf.get_int ("window-height");
+        var maximization = dconf.get_boolean ("window-is-maximized");
 
+        this.set_default_size (width, height);
+
+        if (maximization == true) {
+            this.maximize ();
+        } else {
+            this.unmaximize();
+        }
+    }
+
+    private void set_cat_dconf () {
         string value = "Surprise";
 
         if ( selection_id  == CatID_Surprise ) {
@@ -517,8 +534,6 @@ public class Kittiesgtk.Window : Adw.ApplicationWindow {
     }
 
     private void set_history_dconf () {
-        var dconf = new Settings ("io.github.Micro856.KittiesGtk");
-
         dconf.set_int ("history", max_last);
         if (Config.APP_ID == "io.github.Micro856.KittiesGtkDevel") {
             stdout.printf("Saved history value: %d\n", dconf.get_int ("history"));
