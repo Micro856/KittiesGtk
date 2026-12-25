@@ -10,7 +10,7 @@ kittiesgtk_sources = [
   'arrays.vala',
 ]
 
-if system == 'darwin'
+if system == 'darwin' or system == 'android'
   kittiesgtk_sources += 'pixbuf-render.vala'
 else
   kittiesgtk_sources += 'glycin-render.vala'
@@ -25,7 +25,7 @@ kittiesgtk_deps = [
   dependency('gio-2.0'),
 ]
 
-if system == 'darwin'
+if system == 'darwin' or system == 'android'
   kittiesgtk_deps += dependency('gdk-pixbuf-2.0')
 else
   kittiesgtk_deps += dependency('glycin-2')
